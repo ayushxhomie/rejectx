@@ -1,6 +1,6 @@
-# SentinelAI — Privacy-Aware Agentic AI Security Gateway
+# RejectX — Privacy-Aware Agentic AI Security Gateway
 
-SentinelAI is a security and control gateway that sits between **users**, an **AI agent/LLM**, its **tools**, and **sensitive data**. Instead of trusting prompts, documents, tool outputs, or model responses, SentinelAI enforces code-level security checks at every stage of a request and logs every decision to SQLite with zero raw sensitive data.
+RejectX is a security and control gateway that sits between **users**, an **AI agent/LLM**, its **tools**, and **sensitive data**. Instead of trusting prompts, documents, tool outputs, or model responses, RejectX enforces code-level security checks at every stage of a request and logs every decision to SQLite with zero raw sensitive data.
 
 ---
 
@@ -127,7 +127,7 @@ To use a real OpenAI-compatible LLM, set `LLM_PROVIDER=openai` and `LLM_API_KEY=
 ```bash
 uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
-Open `http://127.0.0.1:8000` in your browser to use the SentinelAI dashboard.
+Open `http://127.0.0.1:8000` in your browser to use the RejectX dashboard.
 
 ### 4. Run the demo script
 ```bash
@@ -150,7 +150,7 @@ python3 -m unittest discover -s tests -v
 
 ## Security Limitations (Honest Assessment)
 
-- **Heuristic Prompt Injection Detection Cannot Catch Everything**: Regex and base64 heuristics catch known direct/indirect patterns and obfuscated keywords, but creative paraphrasing, multi-turn social engineering, non-English attacks, or novel jailbreaks can bypass heuristics. That is why SentinelAI relies on **defense in depth** (code-enforced allowlists, RBAC, human approvals, sandboxed tools, and output validation) rather than assuming prompt injection detection alone is sufficient.
+- **Heuristic Prompt Injection Detection Cannot Catch Everything**: Regex and base64 heuristics catch known direct/indirect patterns and obfuscated keywords, but creative paraphrasing, multi-turn social engineering, non-English attacks, or novel jailbreaks can bypass heuristics. That is why RejectX relies on **defense in depth** (code-enforced allowlists, RBAC, human approvals, sandboxed tools, and output validation) rather than assuming prompt injection detection alone is sufficient.
 - **Regex PII Detection Trade-Offs**: Pattern matching can occasionally over-match random 10/12-digit IDs or miss unstructured PII (e.g., handwritten names/addresses).
 - **Single-Node SQLite & Static API Keys**: Ideal for a clean, auditable single-instance gateway or portfolio deployment. Production multi-node deployments should replace SQLite with PostgreSQL and static API keys with short-lived OAuth2/JWT tokens behind HTTPS/TLS.
 - **Mock Email Tool**: `send_email` records emails locally in memory for safe testing and does not connect to an SMTP server.

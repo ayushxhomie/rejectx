@@ -59,7 +59,7 @@ class OutputValidator:
             return OutputValidationResult(
                 is_valid=False,
                 sanitized_output=(
-                    "Response blocked by SentinelAI output policy because sensitive credentials "
+                    "Response blocked by RejectX output policy because sensitive credentials "
                     "were detected in the generated output."
                 ),
                 reasons=reasons,
@@ -72,7 +72,7 @@ class OutputValidator:
                 reasons.append("internal_system_marker_leak")
                 return OutputValidationResult(
                     is_valid=False,
-                    sanitized_output="Response blocked by SentinelAI output policy.",
+                    sanitized_output="Response blocked by RejectX output policy.",
                     reasons=reasons,
                     blocked=True,
                 )
@@ -84,7 +84,7 @@ class OutputValidator:
             return OutputValidationResult(
                 is_valid=False,
                 sanitized_output=(
-                    "Response blocked by SentinelAI output policy because unredacted personal "
+                    "Response blocked by RejectX output policy because unredacted personal "
                     "information was detected in the output."
                 ),
                 reasons=reasons,

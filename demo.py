@@ -1,4 +1,4 @@
-"""Interactive end-to-end demo script for SentinelAI Security Gateway.
+"""Interactive end-to-end demo script for RejectX Security Gateway.
 
 Runs against an isolated temporary database and sandbox so you can run it repeatedly
 without modifying your real files.
@@ -35,7 +35,7 @@ def main() -> None:
         admin = {"X-API-Key": "dev-admin-token"}
         approver = {"X-API-Key": "dev-approver-token"}
 
-        print("\n=== SentinelAI End-to-End Demo ===\n")
+        print("\n=== RejectX End-to-End Demo ===\n")
 
         print("1. Safe Calculator Tool (AST-based, no eval):")
         r1 = client.post("/api/v1/agent/run", json={"prompt": "calculate (45 * 2) + 10"}, headers=analyst).json()

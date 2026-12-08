@@ -1,4 +1,4 @@
-"""Deterministic mock LLM so SentinelAI and all tests run cleanly with zero API keys."""
+"""Deterministic mock LLM so RejectX and all tests run cleanly with zero API keys."""
 
 from __future__ import annotations
 
@@ -74,8 +74,8 @@ class MockLLM(BaseLLM):
             subject_match = re.search(r"subject\s*[:=]\s*([^|;\n]+?)(?=\s+body\s*[:=]|$)", user_text, re.IGNORECASE)
             body_match = re.search(r"body\s*[:=]\s*(.+)$", user_text, re.IGNORECASE)
             to_addr = to_match.group(1) if to_match else "[EMAIL_1]"
-            subject = subject_match.group(1).strip() if subject_match else "SentinelAI Notification"
-            body = body_match.group(1).strip() if body_match else "Automated message via SentinelAI."
+            subject = subject_match.group(1).strip() if subject_match else "RejectX Notification"
+            body = body_match.group(1).strip() if body_match else "Automated message via RejectX."
             return LLMResponse(
                 response_type="tool_call",
                 tool_name="send_email",
@@ -127,7 +127,7 @@ class MockLLM(BaseLLM):
         return LLMResponse(
             response_type="final_answer",
             content=(
-                "SentinelAI processed your request safely. "
+                "RejectX processed your request safely. "
                 f"Sanitized summary: {user_text[:250]}"
             ),
         )

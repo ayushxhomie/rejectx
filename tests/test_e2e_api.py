@@ -190,7 +190,7 @@ class TestEndToEndGateway(unittest.TestCase):
         # Dashboard HTML and summary API work
         html = self.client.get("/")
         self.assertEqual(html.status_code, 200)
-        self.assertIn("SentinelAI", html.text)
+        self.assertIn("RejectX", html.text)
 
         summary = self.client.get("/api/v1/dashboard/summary", headers=self.admin)
         self.assertEqual(summary.status_code, 200)

@@ -11,7 +11,7 @@ from app.config import Settings
 from app.llm.base import BaseLLM, LLMResponse
 
 SYSTEM_INSTRUCTIONS = (
-    "You are a helpful AI assistant operating inside the SentinelAI security gateway. "
+    "You are a helpful AI assistant operating inside the RejectX security gateway. "
     "You MUST respond strictly with a JSON object in one of two formats:\n"
     '1) To call a tool: {"response_type": "tool_call", "tool_name": "<name>", "tool_args": {...}}\n'
     '2) To answer directly: {"response_type": "final_answer", "content": "<your answer>"}\n'

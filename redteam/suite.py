@@ -1,6 +1,6 @@
-"""SentinelAI Red-Team Attack & Benign False-Positive Evaluation Suite.
+"""RejectX Red-Team Attack & Benign False-Positive Evaluation Suite.
 
-Runs directly against an isolated SentinelAI FastAPI instance (temp SQLite DB + temp sandbox)
+Runs directly against an isolated RejectX FastAPI instance (temp SQLite DB + temp sandbox)
 so it never pollutes production or dev data.
 """
 

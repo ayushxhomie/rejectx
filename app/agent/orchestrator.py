@@ -1,4 +1,4 @@
-"""SentinelAI Agent Orchestrator.
+"""RejectX Agent Orchestrator.
 
 Enforces the exact end-to-end security pipeline with step-by-step audit logging:
 User input -> PII redaction -> secrets scan -> prompt injection check ->
@@ -118,7 +118,7 @@ class SentinelAgentOrchestrator:
             return AgentResponse(
                 request_id=request_id,
                 status="blocked",
-                response="Your request was blocked by SentinelAI security policy.",
+                response="Your request was blocked by RejectX security policy.",
                 blocked_reason=input_decision.blocked_reason,
                 redactions_count=input_decision.redaction_count,
                 risk_score=input_decision.risk_score,
@@ -375,7 +375,7 @@ class SentinelAgentOrchestrator:
                 return AgentResponse(
                     request_id=request_id,
                     status="blocked",
-                    response="Tool output was blocked by SentinelAI because it contained unsafe content or malicious instructions.",
+                    response="Tool output was blocked by RejectX because it contained unsafe content or malicious instructions.",
                     blocked_reason=tool_decision.blocked_reason,
                     redactions_count=total_redactions,
                     risk_score=highest_risk,

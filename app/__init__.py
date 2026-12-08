@@ -1,1 +1,1 @@
-"""SentinelAI: Privacy-Aware Agentic AI Security Gateway."""
+"""RejectX: Privacy-Aware Agentic AI Security Gateway."""

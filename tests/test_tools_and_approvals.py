@@ -18,7 +18,7 @@ class TestToolsAndApprovals(unittest.TestCase):
         self.tmp_dir = Path(tempfile.mkdtemp(prefix="sentinelai_tools_test_"))
         self.sandbox_dir = self.tmp_dir / "sandbox"
         self.sandbox_dir.mkdir(parents=True, exist_ok=True)
-        (self.sandbox_dir / "note.txt").write_text("Hello SentinelAI sandbox.\n", encoding="utf-8")
+        (self.sandbox_dir / "note.txt").write_text("Hello RejectX sandbox.\n", encoding="utf-8")
         self.executor = SandboxToolExecutor(sandbox_dir=self.sandbox_dir)
         self.gate = ToolPermissionGate(sandbox_dir=self.sandbox_dir)
         self.approvals = ApprovalManager(db_path=self.tmp_dir / "approvals.db", ttl_seconds=60)

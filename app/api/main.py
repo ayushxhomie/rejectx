@@ -1,4 +1,4 @@
-"""FastAPI application for SentinelAI Security Gateway."""
+"""FastAPI application for RejectX Security Gateway."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     )
 
     api = FastAPI(
-        title="SentinelAI Security Gateway",
+        title="RejectX Security Gateway",
         version="1.0.0",
         description="Privacy-Aware Agentic AI Security Gateway",
     )
@@ -87,7 +87,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     def health() -> Dict[str, Any]:
         return {
             "status": "ok",
-            "service": "SentinelAI",
+            "service": "RejectX",
             "llm_provider": cfg.llm_provider,
             "env": cfg.env,
         }
