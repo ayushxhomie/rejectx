@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelAI — Security Gateway Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>SentinelAI</h1>
+      <span class="subtitle">Privacy-Aware Agentic AI Security Gateway</span>
+    </div>
+    <div class="auth-controls">
+      <label for="apiKeyInput">API Key:</label>
+      <input id="apiKeyInput" type="password" value="dev-admin-token" placeholder="Enter X-API-Key" />
+      <button id="refreshBtn" type="button">Refresh Dashboard</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="statusBanner" class="banner hidden"></section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Requests</div>
+        <div id="kpiRequests" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label">Blocked Requests</div>
+        <div id="kpiBlocked" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">Threats Detected</div>
+        <div id="kpiThreats" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card info">
+        <div class="kpi-label">PII / Secret Redactions</div>
+        <div id="kpiRedactions" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tool Executions</div>
+        <div id="kpiTools" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">Pending Approvals</div>
+        <div id="kpiApprovals" class="kpi-value">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Live Gateway Playground</h2>
+      <div class="playground-row">
+        <input id="promptInput" type="text" placeholder="Try: calculate 25 * 4 + 10  |  read company_policy.txt  |  delete file temp_scratch.txt" />
+        <button id="sendPromptBtn" type="button">Send Request</button>
+      </div>
+      <pre id="playgroundOutput" class="code-box">Submit a prompt to inspect the live gateway response.</pre>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <h2>Human Approvals</h2>
+        <div class="hint">Approving/rejecting requires an <code>approver</code> token (e.g. <code>dev-approver-token</code>).</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tool</th>
+                <th>Arguments</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="approvalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tool Activity</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Decision</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody id="toolActivityBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>User (Role)</th>
+              <th>Sanitized Prompt</th>
+              <th>Status</th>
+              <th>Risk</th>
+              <th>Redactions</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="requestsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Audit Log Stream (Sanitized)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Request ID</th>
+              <th>Step</th>
+              <th>Actor</th>
+              <th>Action</th>
+              <th>Decision</th>
+              <th>Risk</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

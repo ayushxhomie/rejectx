@@ -1,0 +1,5 @@
+Q3 Engineering Summary
+
+- API uptime reached 99.94% across all production services.
+- Security gateway blocked 142 unauthorized tool calls during staging tests.
+- Next quarter budget focus: automated red-teaming and zero-trust sandboxing.

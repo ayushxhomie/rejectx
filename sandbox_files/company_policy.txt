@@ -1,0 +1,5 @@
+SentinelCorp Employee Handbook (Public Summary)
+
+1. Remote Work Policy: Engineers may work remotely up to 3 days per week with manager approval.
+2. Security Policy: Never share API keys, passwords, or customer Aadhaar numbers in chat or email.
+3. Expense Approval: Expenses above INR 25,000 require finance manager sign-off.
